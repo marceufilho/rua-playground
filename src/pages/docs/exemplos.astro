@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import { examples } from "../../generated/examples";
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Exemplos — Rua">
+  <div class="doc">
+    <h1>Exemplos</h1>
+    <p>Programas de exemplo do compilador. Abra qualquer um no playground.</p>
+    <div class="cards">
+      {examples.map((e) => (
+        <div class="card">
+          <h3>{e.label}{e.arduino ? " (arduino)" : ""}</h3>
+          <p><a href={`${base}?example=${e.name}`}>Abrir no playground →</a></p>
+          <pre><code>{e.source.split("\n").slice(0, 8).join("\n")}</code></pre>
+        </div>
+      ))}
+    </div>
+  </div>
+</Base>

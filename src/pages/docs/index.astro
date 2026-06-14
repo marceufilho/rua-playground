@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+const base = import.meta.env.BASE_URL;
+const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Docs — Rua">
+  <div class="doc">
+    <h1>Documentação</h1>
+    <ul>
+      {docs.map((d) => (
+        <li><a href={`${base}docs/${d.slug}`}>{d.data.title}</a></li>
+      ))}
+      <li><a href={`${base}docs/exemplos`}>Exemplos</a></li>
+    </ul>
+  </div>
+</Base>

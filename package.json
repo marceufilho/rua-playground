@@ -1,0 +1,26 @@
+{
+  "name": "rua-playground",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "In-browser playground and docs for the Rua language (compiler runs via Pyodide).",
+  "scripts": {
+    "sync": "node scripts/sync-compiler.mjs",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^3.6.3",
+    "@monaco-editor/react": "^4.6.0",
+    "astro": "^4.16.19",
+    "monaco-editor": "^0.52.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.0"
+  }
+}
